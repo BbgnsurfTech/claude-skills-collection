@@ -1,0 +1,44 @@
+{
+  "name": "jamie-bitflight-skills",
+  "owner": {
+    "name": "Jamie BitFlight",
+    "email": "jamie@bitflight.io"
+  },
+  "metadata": {
+    "description": "Custom skills for development workflows",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "development-skills",
+      "description": "Collection of opinionated development skills",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./agent-orchestration",
+        "./async-python-patterns",
+        "./brainstorming-skill",
+        "./clang-format",
+        "./commitlint",
+        "./conventional-commits",
+        "./fastmcp-creator",
+        "./gitlab-skill",
+        "./hatchling",
+        "./holistic-linting",
+        "./litellm",
+        "./llamafile",
+        "./mkdocs",
+        "./pre-commit",
+        "./prompt-optimization-claude-45",
+        "./pypi-readme-creator",
+        "./python3-development",
+        "./story-based-framing",
+        "./toml-python",
+        "./uv",
+        "./verification-gate",
+        "./xdg-base-directory"
+      ],
+      "commands": ["./commands"]
+    }
+  ]
+}
