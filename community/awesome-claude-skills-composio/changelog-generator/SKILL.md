@@ -1,82 +1,104 @@
 ---
 name: changelog-generator
-description: Automatically creates user-facing changelogs from git commits by analyzing commit history, categorizing changes, and transforming technical commits into clear, customer-friendly release notes. Turns hours of manual changelog writing into minutes of automated generation.
+description: "Generates user-facing changelogs from git commit history by categorizing changes and rewriting technical messages into clear release notes. Use when the user asks for a changelog, release notes, version summary, CHANGELOG.md, version notes, what's new, release summary, or diff summary."
 ---
 
 # Changelog Generator
 
-This skill transforms technical git commits into polished, user-friendly changelogs that your customers and users will actually understand and appreciate.
+Generate structured, user-facing changelogs from git commit history. The skill retrieves commits, categorizes them by type, filters out noise, and rewrites technical messages into clear release notes.
 
-## When to Use This Skill
+## Workflow
 
-- Preparing release notes for a new version
-- Creating weekly or monthly product update summaries
-- Documenting changes for customers
-- Writing changelog entries for app store submissions
-- Generating update notifications
-- Creating internal release documentation
-- Maintaining a public changelog/product updates page
+Follow these steps in order:
 
-## What This Skill Does
+### 1. Retrieve Commits
 
-1. **Scans Git History**: Analyzes commits from a specific time period or between versions
-2. **Categorizes Changes**: Groups commits into logical categories (features, improvements, bug fixes, breaking changes, security)
-3. **Translates Technical → User-Friendly**: Converts developer commits into customer language
-4. **Formats Professionally**: Creates clean, structured changelog entries
-5. **Filters Noise**: Excludes internal commits (refactoring, tests, etc.)
-6. **Follows Best Practices**: Applies changelog guidelines and your brand voice
+Determine the commit range from the user's request and run the appropriate git command:
 
-## How to Use
+```bash
+# Commits since a date
+git log --oneline --since='2024-03-01'
 
-### Basic Usage
+# Commits between two tags/versions
+git log v1.0.0..v2.0.0 --oneline
 
-From your project repository:
+# Commits in the last 7 days
+git log --oneline --since='7 days ago'
 
-```
-Create a changelog from commits since last release
+# All commits since last tag
+git log $(git describe --tags --abbrev=0)..HEAD --oneline
 ```
 
-```
-Generate changelog for all commits from the past week
-```
+### 2. Parse and Categorize
+
+Map each commit to a changelog category using the conventional commit prefix:
+
+| Prefix | Category |
+|--------|----------|
+| `feat:` | New Features |
+| `fix:` | Bug Fixes |
+| `perf:` | Performance Improvements |
+| `docs:` | Documentation |
+| `BREAKING CHANGE:` or `!:` | Breaking Changes |
+| `refactor:`, `test:`, `ci:`, `chore:` | Internal (exclude by default) |
+
+For commits without conventional prefixes, read the diff with `git show --stat <sha>` and categorize by the files changed and the nature of the modification.
+
+### 3. Filter Noise
+
+Remove commits that do not belong in a user-facing changelog:
+
+- Merge commits (`Merge branch ...`, `Merge pull request ...`)
+- CI-only changes (commits touching only `.github/`, `.circleci/`, `Jenkinsfile`)
+- Pure refactors with no behavior change
+- Dependency-only bumps (unless they fix a security vulnerability)
+- Commits that were later reverted in the same range
+
+For squashed commits, treat the squash message as the single entry; do not expand individual sub-commits.
+
+### 4. Rewrite to User-Friendly Language
+
+Transform each remaining commit into a concise, non-technical description:
+
+- Replace jargon with plain language (e.g., "hydration mismatch" → "page loading error")
+- Lead with the user benefit, not the implementation detail
+- Collapse related commits into a single entry when they address the same feature or fix
+
+### 5. Format Output
+
+Structure the final changelog in Markdown using the category headings from step 2. Include the version or date range at the top.
+
+## Worked Example
+
+**Raw git log output:**
 
 ```
-Create release notes for version 2.5.0
+a1b2c3d feat: add team workspace support
+d4e5f6a feat: add keyboard shortcut overlay
+7g8h9i0 fix: handle oversized image uploads gracefully
+b1c2d3e fix: use UTC for scheduled post timestamps
+e4f5g6h fix: correct notification badge counter
+i7j8k9l perf: batch file sync operations
+m0n1o2p refactor: extract sync module
+q3r4s5t ci: add lint step to pipeline
+u6v7w8x docs: update API reference
 ```
 
-### With Specific Date Range
+**Generated changelog:**
 
-```
-Create a changelog for all commits between March 1 and March 15
-```
-
-### With Custom Guidelines
-
-```
-Create a changelog for commits since v2.4.0, using my changelog 
-guidelines from CHANGELOG_STYLE.md
-```
-
-## Example
-
-**User**: "Create a changelog for commits from the past 7 days"
-
-**Output**:
 ```markdown
 # Updates - Week of March 10, 2024
 
 ## ✨ New Features
 
-- **Team Workspaces**: Create separate workspaces for different 
+- **Team Workspaces**: Create separate workspaces for different
   projects. Invite team members and keep everything organized.
-
-- **Keyboard Shortcuts**: Press ? to see all available shortcuts. 
+- **Keyboard Shortcuts**: Press ? to see all available shortcuts.
   Navigate faster without touching your mouse.
 
 ## 🔧 Improvements
 
 - **Faster Sync**: Files now sync 2x faster across devices
-- **Better Search**: Search now includes file contents, not just titles
 
 ## 🐛 Fixes
 
@@ -85,20 +107,11 @@ guidelines from CHANGELOG_STYLE.md
 - Corrected notification badge count
 ```
 
-**Inspired by:** Manik Aggarwal's use case from Lenny's Newsletter
+Note: the `refactor:`, `ci:`, and `docs:` commits were excluded from the user-facing output. The `perf:` commit was placed under Improvements.
 
-## Tips
+## Edge Cases
 
-- Run from your git repository root
-- Specify date ranges for focused changelogs
-- Use your CHANGELOG_STYLE.md for consistent formatting
-- Review and adjust the generated changelog before publishing
-- Save output directly to CHANGELOG.md
-
-## Related Use Cases
-
-- Creating GitHub release notes
-- Writing app store update descriptions
-- Generating email updates for users
-- Creating social media announcement posts
+- **No conventional prefixes in the repo**: Fall back to diff analysis. Group by area of the codebase (e.g., "API", "UI", "Backend") instead of commit type.
+- **Squash-merge workflow**: Use the PR title and body (via `gh pr list --state merged`) as the primary source instead of individual commits.
+- **Monorepo**: Scope the log to the relevant package path: `git log -- packages/foo/`.
 
