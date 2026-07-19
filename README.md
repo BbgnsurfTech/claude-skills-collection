@@ -35,10 +35,8 @@ claude-skills/
 │       ├── ffuf_claude_skill/         # Web fuzzing/security
 │       └── web-asset-generator/       # Asset creation
 │
-├── plugins/                      # Plugin marketplaces
-│   └── claude-code-plugins-plus/ # 240+ plugins & 185 skills
-│
-└── docs/                         # Documentation
+└── plugins/                      # Plugin marketplaces
+    └── claude-code-plugins-plus/ # 240+ plugins & 185 skills
 ```
 
 ## Featured Collections
@@ -74,6 +72,7 @@ A complete software development workflow with 20+ battle-tested skills:
 - **claude-scientific-skills**: Scientific computing workflows
 - **ffuf_claude_skill**: Web security fuzzing
 - **web-asset-generator**: Web asset creation
+- **Hermes Tweet**: Native Hermes Agent X/Twitter plugin with a Claude plugin manifest for read-first social monitoring and approval-gated actions
 
 ### Plugins Plus Marketplace
 240+ plugins and 185 production-ready Agent Skills covering:
@@ -139,23 +138,24 @@ description: A clear description of what this skill does and when to use it
 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Official plugins directory | - |
 | [obra/superpowers](https://github.com/obra/superpowers) | Core skills library | - |
 | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Domain expert skills | - |
-| [jeremylongshore/claude-code-plugins-plus](https://github.com/jeremylongshore/claude-code-plugins-plus) | 240+ plugins hub | - |
+| [jeremylongshore/claude-code-plugins-plus-skills](https://github.com/jeremylongshore/claude-code-plugins-plus-skills) | 240+ plugins hub | - |
 | [travisvn/awesome-claude-skills](https://github.com/travisvn/awesome-claude-skills) | Curated list | - |
 | [conorluddy/ios-simulator-skill](https://github.com/conorluddy/ios-simulator-skill) | iOS automation | - |
 | [lackeyjb/playwright-skill](https://github.com/lackeyjb/playwright-skill) | Browser automation | - |
 | [chrisvoncsefalvay/claude-d3js-skill](https://github.com/chrisvoncsefalvay/claude-d3js-skill) | D3.js visualization | - |
-| [K-Dense-AI/claude-scientific-skills](https://github.com/K-Dense-AI/claude-scientific-skills) | Scientific computing | - |
+| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | Scientific computing | - |
 | [jthack/ffuf_claude_skill](https://github.com/jthack/ffuf_claude_skill) | Web fuzzing | - |
 | [alonw0/web-asset-generator](https://github.com/alonw0/web-asset-generator) | Asset generation | - |
 | [yusufkaraaslan/Skill_Seekers](https://github.com/yusufkaraaslan/Skill_Seekers) | Doc-to-skill converter | - |
 | [simonw/claude-skills](https://github.com/simonw/claude-skills) | Code interpreter skills | - |
+| [Xquik-dev/hermes-tweet](https://github.com/Xquik-dev/hermes-tweet) | Hermes Agent X/Twitter plugin with source-native Claude plugin metadata | - |
 
 ## Additional Resources
 
 - [Skills Marketplace (skillsmp.com)](https://skillsmp.com/) - Browse 10,000+ skills
-- [Claude Skills Documentation](https://docs.claude.com/en/api/skills-guide)
+- [Claude Skills Documentation](https://platform.claude.com/docs/en/build-with-claude/skills-guide)
 - [How to Create Custom Skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
-- [Anthropic Skills Announcement](https://www.anthropic.com/news/skills)
+- [Anthropic Skills Announcement](https://claude.com/blog/skills)
 
 ## Availability
 
@@ -189,3 +189,5 @@ To add new skills to this collection:
 ---
 
 *This collection was curated to provide a comprehensive resource for Claude AI users. All credit goes to the original authors of these skills.*
+
+Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
